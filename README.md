@@ -2,7 +2,7 @@
 
 ## 📌 Solution
 
-### 1. How many unique users exist in the logs dataset?
+### 1. what is the accuracy percentage of credit card transaction?
 
 ````sql
 SELECT Class, COUNT(*) AS number_of_transaction,
@@ -15,8 +15,7 @@ FROM creditcard GROUP BY Class;
 <img width="447" height="90" alt="Fraud Pct" src="https://github.com/user-attachments/assets/1d45c8a5-f277-481b-baa3-e9a3da1ec269" />
 
 
-There are 284,315![Uploading Fraud Pct.png…]()
- unique users in the dataset.
+There are 284,315 accurate transaction with represent 99.828% of total transactions.
 
 ***
 
