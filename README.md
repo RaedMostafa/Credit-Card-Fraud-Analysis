@@ -5,9 +5,10 @@
 ### 1. How many unique users exist in the logs dataset?
 
 ````sql
-SELECT 
-  COUNT(DISTINCT id) AS unique_users
-FROM health.user_logs
+SELECT Class,
+COUNT(*) AS number_of_transactions
+FROM creditcard
+GROUP BY Class;
 ````
 **Answer:**
 
