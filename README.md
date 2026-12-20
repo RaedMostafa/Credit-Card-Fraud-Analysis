@@ -5,16 +5,18 @@
 ### 1. How many unique users exist in the logs dataset?
 
 ````sql
-SELECT Class,
-COUNT(*) AS number_of_transactions
-FROM creditcard
-GROUP BY Class;
+SELECT Class, COUNT(*) AS number_of_transaction,
+       CAST(100.0 * COUNT(*) / (SELECT COUNT(*) FROM creditcard) AS DECIMAL(6,3)) AS pct,
+       ROUND(SUM(Amount),0) AS total_amount
+FROM creditcard GROUP BY Class;
 ````
 **Answer:**
 
-<img width="272" height="77" alt="Screenshot 2026-12-20 214442" src="https://github.com/user-attachments/assets/b5f5f4a9-4dc6-4d1c-a25b-c212cdd9d6bd" />
+<img width="447" height="90" alt="Fraud Pct" src="https://github.com/user-attachments/assets/1d45c8a5-f277-481b-baa3-e9a3da1ec269" />
 
-There are 554 unique users in the dataset.
+
+There are 284,315![Uploading Fraud Pct.png…]()
+ unique users in the dataset.
 
 ***
 
