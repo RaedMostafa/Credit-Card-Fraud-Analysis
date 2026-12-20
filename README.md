@@ -12,7 +12,7 @@ GROUP BY Class;
 ````
 **Answer:**
 
-<img width="141" alt="image" src="https://user-images.githubusercontent.com/81607668/128624690-edfb1c8e-2a46-4bd9-a699-d2e678d42664.png">
+<img width="272" height="77" alt="Screenshot 2026-12-20 214442" src="https://github.com/user-attachments/assets/b5f5f4a9-4dc6-4d1c-a25b-c212cdd9d6bd" />
 
 There are 554 unique users in the dataset.
 
