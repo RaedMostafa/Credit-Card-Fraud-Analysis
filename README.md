@@ -1,4 +1,4 @@
-# 👩🏻‍⚕️ Health Analytics Mini Case Study
+# 👩🏻‍⚕️ Credit Card Fraud Analysis Case Study
 
 ## 📌 Solution
 
