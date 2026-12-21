@@ -39,22 +39,21 @@ Alright, once we have created the temp table, let's move on to our questions.
 
 ***
 
-### 2. How many total measurements do we have per user on average?
-
-Question is asking for the **average number of measurements for all users**.
+### 2. What time period does the data cover?
 
 ````sql
 SELECT 
-  ROUND(AVG(measure_count),2) AS avg_measurement
-FROM user_measure_count;
+	MIN(TRY_CONVERT(BIGINT,Time)) AS First_Second,
+	MAX(TRY_CONVERT(BIGINT,Time)) AS Last_Second,
+	MAX(TRY_CONVERT(BIGINT,Time))/3600 AS Hours_Covered
+FROM creditcard;
 ````
 
 **Answer:**
 
-<img width="161" alt="image" src="https://user-images.githubusercontent.com/81607668/128625883-1fd5191b-0347-4d16-87f6-a26f50e75b5d.png">
+<img width="307" height="57" alt="Hours Covered" src="https://github.com/user-attachments/assets/2a37d9b0-bc07-449a-a61e-bc5e98eafb3b" />
 
-The average measurements per user is 79 measurements. 
-
+ 0 to 172,792 seconds = about 47 hours (2 days).
 ***
 
 ### 3. What about the median number of measurements per user?
