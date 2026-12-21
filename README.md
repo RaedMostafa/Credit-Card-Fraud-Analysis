@@ -19,26 +19,6 @@ There are 284,315 accurate transaction with represent 99.828% of total transacti
 
 ***
 
-### To answer Q2 to Q8, we will create a temporary table.
-
-````sql
-DROP TABLE IF EXISTS user_measure_count;
-
-CREATE TEMP TABLE user_measure_count AS(
-SELECT
-  id,
-  COUNT(*) AS measure_count,
-  COUNT(DISTINCT measure) AS unique_measure_count
-FROM health.user_logs
-GROUP BY id);
-````
-
-<img width="801" alt="image" src="https://user-images.githubusercontent.com/81607668/128625477-926f9d69-f307-4e6a-bdd6-40d026338fed.png">
-
-Alright, once we have created the temp table, let's move on to our questions.
-
-***
-
 ### 2. What time period does the data cover?
 
 ````sql
@@ -56,34 +36,49 @@ FROM creditcard;
  0 to 172,792 seconds = about 47 hours (2 days).
 ***
 
-### 3. What about the median number of measurements per user?
-
+### 3. Is there missing or suspicious data?
 ````sql
-SELECT 
-  PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY measure_count) AS median_value
-FROM user_measure_count;
+SELECT
+	SUM(CASE WHEN Amount IS NULL 
+	THEN 1
+	ELSE 0
+	END) AS Missing_Values,
+	SUM(CASE WHEN Amount < 0
+	THEN 1
+	ELSE 0
+	END) AS Negative_values,
+	SUM(CASE WHEN Amount = 0
+	THEN 1
+	ELSE 0
+	END) AS Zero_Values
+FROM creditcard;;
 ````
 **Answer:**
 
-<img width="134" alt="image" src="https://user-images.githubusercontent.com/81607668/128625985-18f389cd-a56e-4c2a-b37b-2db2e9bebe17.png">
+<img width="342" height="55" alt="Zero values" src="https://github.com/user-attachments/assets/6f4815cc-121e-4ab6-b616-c71ae7207b9e" />
 
 The median measurement per user is 2. 
 
 ***
 
-### 4. How many users have 3 or more measurements?
+### 4. Are there duplicate rows?
 
 ````sql
 SELECT 
-  COUNT(*)
-FROM user_measure_count
-WHERE measure_count >= 3
+	(SELECT COUNT(*)
+FROM creditcard)  AS All_Rows,
+
+(SELECT 
+	COUNT(*) 
+FROM (SELECT DISTINCT * 
+FROM creditcard)d) AS Unique_rows;
+
 ````
 **Answer:**
 
-<img width="105" alt="image" src="https://user-images.githubusercontent.com/81607668/128626070-33506b6c-83e6-43f8-a04e-98feac608d96.png">
+<img width="185" height="50" alt="unique rows" src="https://github.com/user-attachments/assets/e9d12a01-05be-4854-8996-aa2232038856" />
 
-209 users have 3 or more measurements.
+284,807 rows vs 283,726 unique 
 
 ***
 
