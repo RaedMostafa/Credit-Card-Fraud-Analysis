@@ -157,23 +157,44 @@ ORDER BY Amount DESC;
 Largest: 2,125.87, then 1,809.68, 1,504.93, 1,402.16, 1,389.56
 
 ***
-### 9. For users that have blood pressure measurements, what is the median systolic/diastolic blood pressure values?
-
-- First, we filter results to users with blood pressure measurements.
-- Then, we find the median of systolic and diastolic measurements.
+### 9.  Which amount ranges have the highest fraud rate?
 
 ````sql
-SELECT
-  'blood_pressure' AS measure_name,
-  PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY systolic) AS systolic_median,
-  PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY diastolic) AS diastolic_median
-FROM health.user_logs
-WHERE measure = 'blood_pressure';
+WITH TransactionRanges AS(
+		SELECT
+            CASE WHEN Amount = 0    THEN '1) $0'
+            WHEN Amount <= 1   THEN '2) $0.01 - 1'
+            WHEN Amount <= 10  THEN '3) $1.01 - 10'
+            WHEN Amount <= 50  THEN '4) $10.01 - 50'
+            WHEN Amount <= 100 THEN '5) $50.01 - 100'
+            WHEN Amount <= 200 THEN '6) $100.01 - 200'
+            WHEN Amount <= 500 THEN '7) $200.01 - 500'
+            WHEN Amount <= 1000 THEN '8) $500.01 - 1000'
+            ELSE '9) Over $1000' END AS Amount_Range,
+			Class 
+		FROM creditcard)
+
+		SELECT 
+			Amount_Range,
+			COUNT(*) AS Transactions,
+			SUM(TRY_CONVERT(BIGINT,Class)) AS Fraud_Cases,
+			CAST(100.0 * SUM(TRY_CONVERT (BIGINT,Class)) / COUNT(*) AS DECIMAL(8,3)) AS Fraud_Rate_Percent
+		FROM TransactionRanges
+		GROUP BY Amount_Range
+		ORDER BY Amount_Range;
 ````
 **Answer:**
+<img width="435" height="222" alt="AVG fraud" src="https://github.com/user-attachments/assets/bdf90c6e-1f3c-428b-9c4e-3f3a6d8debab" />
 
-<img width="721" alt="image" src="https://user-images.githubusercontent.com/81607668/128656051-4743b034-0170-40ee-9c1a-38025652c55e.png">
 
-The median for systolic and diastolic are 126 and 79.
-
+ $0        			1,825 txn   27 fraud   1.479%   <- highest (8.6x average)
+--   $0.01 - 1    28,667 txn  154 fraud   0.537%   <- 3x average
+--   $1.01 - 10   69,772 txn   68 fraud   0.097%
+--   $10.01 - 50  90,781 txn   57 fraud   0.063%   <- safest range
+--   $50.01 - 100 37,254 txn   56 fraud   0.150%
+--   $100.01 - 200 27,671 txn  45 fraud   0.163%
+--   $200.01 - 500 19,695 txn  50 fraud   0.254%
+--   $500.01 - 1000 6,202 txn  26 fraud   0.419%   <- 2.4x average
+--   Over $1000    2,940 txn    9 fraud   0.306%
+-- Risk is highest at the two extremes: tiny amounts and large amounts.
 ***
