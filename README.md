@@ -124,51 +124,38 @@ Average: fraud 122.21 vs legit 88.29 | Largest: fraud 2,125.87 vs legit 25,691.1
 Fraud is NOT mostly large transactions
 
 ***
-### 7. What is the number and percentage of the active user base who have at least 2 types of measurements?
+### 7. What is the median amount for fraud vs legit?
 
 ````sql
-WITH measure_more_than_2 AS (
-SELECT *
-FROM user_measure_count
-WHERE unique_measure_count >= 2)
-
-SELECT
-  COUNT(DISTINCT m.id) AS unique_user,
-  ROUND(100 * COUNT(DISTINCT m.id)::numeric / COUNT(DISTINCT u.id),2) AS unique_user_percentage
-FROM user_measure_count AS u
-LEFT JOIN measure_more_than_2 AS m
-  ON u.id = m.id;
+SELECT DISTINCT Class,
+	PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY Amount) OVER(PARTITION BY Class) AS Median
+FROM creditcard;
 ````
 
 **Answer:**
 
-<img width="423" alt="image" src="https://user-images.githubusercontent.com/81607668/128656551-59b2ef0e-e35b-477f-9fa3-4ff4424e6d2e.png">
+<img width="121" height="70" alt="Median" src="https://github.com/user-attachments/assets/6d46cd98-a79c-4e7a-b0a3-0880f6f3abed" />
 
-Out of 554 active users, 204 users have at least 2 types of measurements making up 37% of total active user base.
+Median fraud = 9.25 vs median legit = 22.00.
+
 ***
-### 8. What is the number and percentage of the active user base who have all 3 measures - blood glucose, weight and blood pressure?
+### 8. What are the biggest 10 fraud losses?
 
-- First thing we will do is to create a `CTE` with results filtered to users with all measures.
-- Then, we perform a `LEFT JOIN` on the user_measure_count and all_measures `CTE` meaning, we will retrieve all records in user_measure_count and matching records from all_measures `CTE`. 
 
 ````sql
-WITH all_measures AS (
-SELECT *
-FROM user_measure_count
-WHERE unique_measure_count = 3)
-
-SELECT
-  COUNT(DISTINCT m.id) AS unique_user,
-  ROUND(COUNT(DISTINCT m.id)::numeric / COUNT(DISTINCT u.id),2) AS unique_user_percentage
-FROM user_measure_count AS u
-LEFT JOIN all_measures AS m
-  ON u.id = m.id;
+SELECT 
+	TOP 10 Time,
+	Amount
+FROM creditcard
+WHERE Class =1
+ORDER BY Amount DESC;
 ````
 **Answer:**
 
-<img width="434" alt="image" src="https://user-images.githubusercontent.com/81607668/128656575-ac81483f-2716-4820-8cf2-8acd35053278.png">
+<img width="155" height="242" alt="Top 10" src="https://github.com/user-attachments/assets/a21f9b8a-04b9-41af-8fc1-eed2ce798f17" />
 
-Out of 554 active users, 50 users have taken all 3 measures making up 9% of total active user base.
+Largest: 2,125.87, then 1,809.68, 1,504.93, 1,402.16, 1,389.56
+
 ***
 ### 9. For users that have blood pressure measurements, what is the median systolic/diastolic blood pressure values?
 
