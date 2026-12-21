@@ -105,21 +105,24 @@ FROM creditcard;
  
 ***
 
-### 6. What is the number and percentage of the active user base who have logged blood glucose measurements?
+### 6.Are fraud transactions bigger or smaller than normal ones?
 
 ````sql
-SELECT
-  measure,
-  COUNT(DISTINCT id) AS unique_blood_glucose_user,
-  ROUND(100 * COUNT(DISTINCT id)::NUMERIC / SUM(COUNT(DISTINCT id)) OVER (),2) AS blood_glucose_percentage
-FROM health.user_logs
-GROUP BY measure;
+SELECT 
+	ROUND(AVG(Amount),2) AS AVG_Amount,
+	ROUND(MIN(Amount),2) AS Min_Amount,
+	ROUND(MAX(Amount),2) AS Max_Amount
+FROM creditcard
+GROUP BY Class;
+
 ````
 **Answer:**
 
-<img width="750" alt="image" src="https://user-images.githubusercontent.com/81607668/128626812-8358e599-6025-41ca-81ea-31679997a922.png">
+<img width="317" height="75" alt="Fraud1" src="https://github.com/user-attachments/assets/73c2f893-4832-4dcf-ab1d-4fa7eefc5ee2" />
 
-There are 325 users or 40% of user base who have logged blood glucose measurements.
+Average: fraud 122.21 vs legit 88.29 | Largest: fraud 2,125.87 vs legit 25,691.16
+Fraud is NOT mostly large transactions
+
 ***
 ### 7. What is the number and percentage of the active user base who have at least 2 types of measurements?
 
