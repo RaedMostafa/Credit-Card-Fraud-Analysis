@@ -82,22 +82,29 @@ FROM creditcard)d) AS Unique_rows;
 
 ***
 
-### 5. How many users have 1,000 or more measurements?
+### 5. How much money is involved, and how much of it is fraud?
 
 ````sql
 SELECT 
-  COUNT(*)
-FROM user_measure_count
-WHERE measure_count >= 1000
+	ROUND(SUM(Amount),0) AS total_amount,
+	SUM(CASE WHEN Class = 1
+	THEN Amount
+	ELSE 0
+	END) AS Fraud_amount,
+	CAST (100.0 *SUM(CASE WHEN Class = 1
+	THEN Amount
+	ELSE 0
+	END)/ SUM(Amount) AS decimal(6,3))AS Fraud_pct
+FROM creditcard;
 ````
 **Answer:**
 
-<img width="98" alt="image" src="https://user-images.githubusercontent.com/81607668/128626077-b7dfae74-b93c-4cc5-b8ba-581d7edf4f19.png">
+<img width="267" height="47" alt="Fraud" src="https://github.com/user-attachments/assets/b2831d32-4c1a-4fb9-942a-e97397c5b1d2" />
 
-There are 5 users with 1,000 or more measurements.
-
+ Total = 25,162,590.01 | Fraud = 60,127.97 | Fraud = 0.239% of total value
+ 
 ***
-### Looking at the logs data -
+
 ### 6. What is the number and percentage of the active user base who have logged blood glucose measurements?
 
 ````sql
