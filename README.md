@@ -1,4 +1,4 @@
-# 👩🏻‍⚕️ Credit Card Fraud Analysis Case Study
+# 💳 Credit Card Fraud Analysis Case Study
 
 ## 📌 Solution
 
@@ -197,4 +197,65 @@ WITH TransactionRanges AS(
 --   $500.01 - 1000 6,202 txn  26 fraud   0.419%   <- 2.4x average
 --   Over $1000    2,940 txn    9 fraud   0.306%
 -- Risk is highest at the two extremes: tiny amounts and large amounts.
+***
+
+***
+### 10.  Do fraudsters repeat the same amounts? 
+
+````sql
+SELECT TOP 5 Amount,
+       SUM(Class) AS Fraud_Cases,
+       COUNT(*)   AS All_Transactions
+FROM creditcard
+GROUP BY Amount
+HAVING SUM(Class) > 0
+ORDER BY Fraud_Cases DESC;
+````
+**Answer:**
+<img width="262" height="130" alt="Fraud 2" src="https://github.com/user-attachments/assets/82f1cd5b-3849-4bd9-a59a-1ba8ffddb189" />
+
+
+$1.00 = 113 fraud (of 13,688 txn) | $0.00 = 27 (of 1,825) | $99.99 = 27 (of 330)
+--         $0.76 = 17 (of 2,998) | $0.77 = 10 (of 1,443)
+--         23% of all fraud is exactly $1.00 -> likely small "test" charges. (A hypothesis, not proof.)
+
+
+
+***
+### 11.  Is fraud higher on day 1 or day 2?
+
+````sql
+SELECT Time / 86400 + 1 AS Day_No,
+       COUNT(*) AS Transactions,
+       SUM(Class) AS Fraud_Cases,
+       CAST(100.0 * SUM(Class) / COUNT(*) AS DECIMAL(8,3)) AS Fraud_Rate_Percent
+FROM creditcard
+GROUP BY Time / 86400 + 1
+ORDER BY Day_No;
+````
+**Answer:**
+<img width="385" height="90" alt="Fraud 3" src="https://github.com/user-attachments/assets/b576cf7c-58f9-4f43-86a1-14a97cd39846" />
+
+
+  Day 1 = 144,786 txn, 281 fraud (0.194%) | Day 2 = 140,021 txn, 211 fraud (0.151%).
+--         Only 2 days of data, so this is not enough to call a trend.
+***
+
+### 12.  Is fraud higher on day 1 or day 2?
+
+````sql
+SELECT Time / 86400 + 1 AS Day_No,
+       COUNT(*) AS Transactions,
+       SUM(Class) AS Fraud_Cases,
+       CAST(100.0 * SUM(Class) / COUNT(*) AS DECIMAL(8,3)) AS Fraud_Rate_Percent
+FROM creditcard
+GROUP BY Time / 86400 + 1
+ORDER BY Day_No;
+````
+**Answer:**
+<img width="385" height="90" alt="Fraud 3" src="https://github.com/user-attachments/assets/b576cf7c-58f9-4f43-86a1-14a97cd39846" />
+
+
+  Day 1 = 144,786 txn, 281 fraud (0.194%) | Day 2 = 140,021 txn, 211 fraud (0.151%).
+--         Only 2 days of data, so this is not enough to call a trend.
 ***
