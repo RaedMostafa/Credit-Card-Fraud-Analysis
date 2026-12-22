@@ -51,14 +51,13 @@ SELECT
 	THEN 1
 	ELSE 0
 	END) AS Zero_Values
-FROM creditcard;;
+FROM creditcard;
 ````
 **Answer:**
 
 <img width="342" height="55" alt="Zero values" src="https://github.com/user-attachments/assets/6f4815cc-121e-4ab6-b616-c71ae7207b9e" />
 
-The median measurement per user is 2. 
-
+ missing | 0 negative | 1,825 zero-amount transactions
 ***
 
 ### 4. Are there duplicate rows?
