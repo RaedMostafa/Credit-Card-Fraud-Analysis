@@ -184,6 +184,7 @@ WITH TransactionRanges AS(
 		ORDER BY Amount_Range;
 ````
 **Answer:**
+
 <img width="435" height="222" alt="AVG fraud" src="https://github.com/user-attachments/assets/bdf90c6e-1f3c-428b-9c4e-3f3a6d8debab" />
 
 
@@ -212,6 +213,7 @@ HAVING SUM(Class) > 0
 ORDER BY Fraud_Cases DESC;
 ````
 **Answer:**
+
 <img width="262" height="130" alt="Fraud 2" src="https://github.com/user-attachments/assets/82f1cd5b-3849-4bd9-a59a-1ba8ffddb189" />
 
 
@@ -234,6 +236,7 @@ GROUP BY Time / 86400 + 1
 ORDER BY Day_No;
 ````
 **Answer:**
+
 <img width="385" height="90" alt="Fraud 3" src="https://github.com/user-attachments/assets/b576cf7c-58f9-4f43-86a1-14a97cd39846" />
 
 
