@@ -135,7 +135,7 @@ FROM creditcard;
 
 <img width="121" height="70" alt="Median" src="https://github.com/user-attachments/assets/6d46cd98-a79c-4e7a-b0a3-0880f6f3abed" />
 
-Median fraud = 9.25 vs median legit = 22.00.
+Median fraud = 9.25 vs median legit = 22.00. Fraud's average is higher only because of a few large cases; most fraud is small.
 
 ***
 ### 8. What are the biggest 10 fraud losses?
@@ -196,6 +196,7 @@ WITH TransactionRanges AS(
 --   $200.01 - 500 19,695 txn  50 fraud   0.254%
 --   $500.01 - 1000 6,202 txn  26 fraud   0.419%   <- 2.4x average
 --   Over $1000    2,940 txn    9 fraud   0.306%
+
 -- Risk is highest at the two extremes: tiny amounts and large amounts.
 ***
 
