@@ -1,7 +1,7 @@
 # 💳 Credit Card Fraud Analysis Case Study
 
-Data Source: 
- 
+Data Source: [Kaggel](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
+ [Portfoilo](https://github.com/RaedMostafa/Portfolio-Guide)
 
 ## 📌 Questions & Solutions
 
