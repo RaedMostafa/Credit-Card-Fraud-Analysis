@@ -258,6 +258,7 @@ GROUP BY Time / 86400 + 1
 ORDER BY Day_No;
 ````
 **Answer:**
+
 <img width="385" height="90" alt="Fraud 3" src="https://github.com/user-attachments/assets/b576cf7c-58f9-4f43-86a1-14a97cd39846" />
 
 
